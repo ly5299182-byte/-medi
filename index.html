@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نُخبة ميديا | تسويق وصناعة محتوى</title>
+<meta name="claude:search" content="صفحة عربية لوكالة تسويق وصناعة محتوى: باقات شهرية وحاسبة طلب بالقطعة ترسل عبر واتساب، مع لوحة أدوات للوكالة. تصميم داكن بالأخضر والذهبي.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07120f;--card:#0e201b;--line:#1f3d34;--g:#10b981;--o:#f59e0b;--t:#ecfdf5;--m:#9bb8ae;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:Tajawal,Tahoma,sans-serif;background:var(--bg);color:var(--t);line-height:1.7}
+.w{max-width:1050px;margin:auto;padding:0 18px}
+header{flex-wrap:wrap;gap:10px;display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+header b{font-size:1.4rem;color:var(--o)}
+.hero{padding:48px 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.3;font-weight:900;max-width:16ch}
+h2{font-size:1.8rem;margin:44px 0 16px}
+p,.m{color:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.hot{border:2px solid var(--o)}
+.price{font-size:2.2rem;font-weight:900;color:var(--g)}
+ul{list-style-position:inside;margin:10px 0 16px}
+button,.btn{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:10px;padding:10px 18px;background:var(--g);color:#04130d;text-decoration:none;display:inline-block}
+.alt{background:var(--o)}
+.ghost{background:none;color:var(--m);border:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+input,select,textarea{font:inherit;width:100%;background:#06100d;color:var(--t);border:1px solid var(--line);border-radius:10px;padding:10px;margin:4px 0 12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row input{width:72px;margin:0;text-align:center}
+.total{font-size:1.5rem;font-weight:900;color:var(--o);padding:14px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+pre{white-space:pre-wrap;font-family:inherit;background:#06100d;border-radius:10px;padding:14px;margin:8px 0}
+.ltr{direction:ltr;text-align:left}
+footer{margin-top:50px;padding:24px 0;text-align:center;border-top:1px solid var(--line)}
+#admin,#gate,.pane{display:none}
+.pane.on,#gate.on{display:block}
+.tabs button{background:var(--card);color:var(--t)}
+.tabs button.on{background:var(--o);color:#04130d}
+#toast{position:fixed;bottom:16px;right:16px;left:16px;text-align:center;background:var(--o);color:#04130d;border-radius:10px;padding:10px;font-weight:700;display:none}
+</style>
+</head>
+<body>
+
+<main id="site" class="w">
+<header><b class="name"></b><div class="acts"><a class="btn ghost" href="#order">اطلب بالقطعة</a><button class="alt" onclick="$('gate').classList.toggle('on')">⚙️ ماكينة التجهيز والإعدادات</button></div></header>
+<div id="gate" class="card"><input id="pin" type="password" inputmode="numeric" placeholder="الرمز السري" aria-label="الرمز السري" onkeydown="if(event.key=='Enter')login()"><button onclick="login()">دخول</button></div>
+<section class="hero">
+<h1>محتوى يبيع لعيادتك ومتجرك، وأنت متفرغ لعملك</h1>
+<p>تصاميم وفيديوهات Reels بالذكاء الاصطناعي لأصحاب المشاريع في اليمن والخليج.</p>
+<div class="acts"><a class="btn" href="#plans">شاهد الباقات</a></div>
+</section>
+<h2 id="plans">باقات الاشتراك الشهري</h2>
+<div class="grid" id="pk"></div>
+<h2 id="order">🎨 اطلب تصاميمك وخدماتك بالقطعة</h2>
+<div class="grid">
+<div class="card"><div id="sv"></div><div class="total">الإجمالي: <span id="sum"></span></div></div>
+<div class="card">
+<label>اسمك<input id="cn"></label>
+<label>اسم المشروع<input id="cp"></label>
+<label>تفاصيل الطلب<textarea id="cd" rows="5" placeholder="النشاط، الألوان، العرض المطلوب..."></textarea></label>
+<button onclick="order()">أرسل الطلب عبر واتساب</button>
+</div>
+</div>
+<footer><p class="name"></p></footer>
+</main>
+
+<div id="admin" class="w">
+<header><b>لوحة التحكم</b><button class="ghost" onclick="logout()">واجهة العملاء ↩</button></header>
+<div class="acts tabs">
+<button class="on" onclick="tab(3,this)" style="order:-1">🏭 ماكينة تجهيز الباقة للزبون</button><button onclick="tab(0,this)">🎯 صياد العملاء</button><button onclick="tab(1,this)">🤖 بوت الردود</button><button onclick="tab(2,this)">⚙️ الإعدادات الشاملة</button>
+</div>
+
+<section class="pane card">
+<label>اسم العيادة أو المتجر<input id="ln"></label>
+<label>نوع النشاط<select id="lt"><option>عيادة</option><option>متجر</option><option>مطعم</option></select></label>
+<label>واتساب العميل (مع مفتاح الدولة)<input id="lw" inputmode="tel" placeholder="9677XXXXXXXX"></label>
+<button onclick="pitch()">ولّد الرسالة</button>
+<textarea id="msg" rows="9" aria-label="نص الرسالة"></textarea>
+<div class="acts"><button onclick="sendLead()">أرسل عبر واتساب</button><button class="alt" onclick="copy($('msg').value)">انسخ للإنستغرام</button></div>
+</section>
+
+<section class="pane" id="rp"></section>
+
+<section class="pane card">
+<p>التعديلات تُحفظ في هذا المتصفح فقط. لتظهر لكل الزوار: انسخ الإعدادات للنشر والصقها مكان سطر DEFAULTS في الملف ثم أعد رفعه.</p>
+<div id="set"></div>
+<div class="acts"><button onclick="save()">💾 حفظ وتطبيق التعديلات</button><button class="alt" onclick="copy('const DEFAULTS='+JSON.stringify(C)+';')">انسخ الإعدادات للنشر</button><button class="ghost" onclick="reset()">استعادة الافتراضي</button></div>
+</section>
+<section class="pane on card">
+<label>اسم الزبون أو المشروع<input id="mn"></label>
+<label>الباقة المتفق عليها<select id="mk"></select></label>
+<label>أهم 3 منتجات أو خدمات (افصل بفاصلة)<input id="mp"></label>
+<label>اللهجة<select id="md"><option value="k">خليجية</option><option value="y">يمنية</option><option value="f">فصحى</option></select></label>
+<label><input type="checkbox" id="mh" style="width:22px"> نشاط صحي (عيادة أو مركز طبي)</label>
+<button class="alt" onclick="machine()">⚡ تشغيل الماكينة</button>
+<div id="mo"></div>
+<p class="m">النصوص قوالب أولية: راجعها وخصصها قبل إرسالها للزبون.</p>
+</section>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const DEFAULTS={name:"نُخبة ميديا",wa:"966573935592",cur:"ر.س",url:"",pin:"2026",p:[["باقة الانطلاقة",1190],["باقة النمو المتكاملة",1990],["باقة التوسع الشاملة",2990]]};
+const F=[["8 تصاميم","4 فيديوهات Reels AI","جدولة ونشر"],["12 تصميم","8 فيديوهات Reels","خطة محتوى","إدارة إعلانات"],["20 تصميم","15 فيديو Reels","إدارة حملات","صفحة هبوط مجانية"]];
+const S=[["تصميم بوست",65],["فيديو Reels AI",140],["شعار وهوية",390],["منيو تفاعلي",190],["بنرات متجر",150],["صفحة هبوط",350]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let C=JSON.parse(JSON.stringify(DEFAULTS));
+try{Object.assign(C,JSON.parse(localStorage.getItem('nukhba')||'{}'))}catch(e){}
+C.wa=C.wa||DEFAULTS.wa;
+const money=n=>n.toLocaleString('en')+' '+esc(C.cur);
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e.h);e.h=setTimeout(()=>e.style.display='none',2500)}
+function copy(t){if(!t)return toast('لا يوجد نص للنسخ');navigator.clipboard?.writeText(t).then(()=>toast('تم النسخ'),()=>toast('تعذر النسخ، انسخ يدويًا'))||toast('انسخ النص يدويًا')}
+const wa=(n,t)=>window.open('https://wa.me/'+n+'?text='+encodeURIComponent(t),'_blank');
+const digits=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'').replace(/^00/,'');
+
+function render(){
+document.querySelectorAll('.name').forEach(e=>e.textContent=C.name);
+$('pk').innerHTML=C.p.map(([n,v],i)=>`<div class="card ${i==1?'hot':''}"><h3>${esc(n)}${i==1?' (الأكثر طلبًا)':''}</h3><div class="price">${money(v)}</div><p>شهريًا</p><ul>${F[i].map(x=>`<li>${x}</li>`).join('')}</ul><button class="${i==1?'alt':''}" onclick="sub(${i})">اشترك الآن</button></div>`).join('');
+const k=$('mk').value||'1';$('mk').innerHTML=C.p.map(([n,v],i)=>`<option value="${i}">${esc(n)} - ${money(v)} (${Q[i][0]} تصميم + ${Q[i][1]} Reels)</option>`).join('');$('mk').value=k;
+total()}
+$('sv').innerHTML=S.map(([n,v],i)=>`<label class="row"><span>${n}<br><small class="m" id="u${i}"></small></span><input type="number" min="0" max="999" value="0" id="q${i}" oninput="total()"></label>`).join('');
+const qty=i=>Math.min(999,Math.max(0,Math.floor(+$('q'+i).value||0)));
+function total(){let t=0;S.forEach(([n,v],i)=>{$('u'+i).innerHTML=money(v);t+=v*qty(i)});$('sum').innerHTML=money(t);return t}
+function toAgency(t){if(!C.wa)return toast('رقم واتساب الوكالة غير مضبوط بعد');wa(C.wa,t)}
+function sub(i){toAgency(`السلام عليكم، أرغب بالاشتراك في ${C.p[i][0]} (${C.p[i][1]} ${C.cur} شهريًا).`)}
+function order(){
+const items=S.map(([n,v],i)=>qty(i)?`• ${n} × ${qty(i)} = ${v*qty(i)} ${C.cur}`:'').filter(Boolean);
+if(!items.length)return toast('حدد كمية خدمة واحدة على الأقل');
+if(!$('cn').value.trim())return toast('اكتب اسمك');
+toAgency(`طلب جديد - ${C.name}\nالاسم: ${$('cn').value}\nالمشروع: ${$('cp').value}\n\n${items.join('\n')}\nالإجمالي: ${total()} ${C.cur}\n\nالتفاصيل: ${$('cd').value}`)}
+
+function login(){if($('pin').value!==C.pin)return toast('الرمز غير صحيح');$('pin').value='';$('site').style.display='none';$('admin').style.display='block';settings();scrollTo(0,0)}
+function logout(){$('admin').style.display='none';$('site').style.display='block'}
+function tab(i,b){document.querySelectorAll('.pane').forEach((p,j)=>p.classList.toggle('on',i==j));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x==b))}
+
+function pitch(){const n=$('ln').value.trim();if(!n)return toast('اكتب اسم العميل');
+const hook={'عيادة':'المرضى اليوم يقارنون العيادات من إنستغرام قبل الحجز','متجر':'الزبون يشتري مما يراه بوضوح وجاذبية','مطعم':'صورة الطبق الجيدة تفتح الشهية قبل الزيارة'}[$('lt').value];
+$('msg').value=`السلام عليكم، فريق ${n} المحترم\nمعكم ${C.name}. ${hook}، ونساعدكم بتصاميم وفيديوهات Reels تعرض خدماتكم باحتراف.\nالباقات تبدأ من ${C.p[0][1]} ${C.cur} شهريًا.${C.url?'\nالتفاصيل: '+C.url:''}\n\nهل تحبون أن نرسل لكم فكرة فيديو مخصصة لكم مجانًا؟\nوإن لم يناسبكم التواصل يكفي الرد بـ "لا".`}
+function sendLead(){const n=digits($('lw').value);if(n.length<11)return toast('أدخل الرقم كاملًا مع مفتاح الدولة');if(!$('msg').value)return toast('ولّد الرسالة أولًا');wa(n,$('msg').value)}
+
+const D={y:['لحظة! قبل ما تقلّب، تدوّر على','عندنا في','جودة تفرق معك وخدمة تريح بالك.','راسلنا واتساب الحين واحجز، لا تأجلها.'],
+k:['لحظة! تبي','في','جودة تفرق وياك وخدمة تريحك.','كلمنا واتساب الحين واحجز مكانك.'],
+f:['هل تبحث عن','في','نقدم لك جودة واضحة وخدمة مريحة.','راسلنا عبر واتساب واحجز الآن.']};
+const R=[['السعر غالي','أقدّر حرصك. نقدر نبدأ بطلب بالقطعة أو بباقة الانطلاقة، تجرب شغلنا وبعدها تقرر التوسع. كم ميزانيتك المريحة شهريًا؟'],
+['ما عندي وقت للتصوير','ولا يهمك. يكفي ترسل لنا صورًا من جوالك وشعارك، ونحن نتولى التصميم والمونتاج. وأي صورة مولدة بالذكاء الاصطناعي تكون بموافقتك.'],
+['كيف طريقة العمل؟','1) ترسل تفاصيل مشروعك\n2) نعرض عليك الفكرة والسعر\n3) ننفذ وترى العمل قبل النشر\n4) تطلب التعديلات ثم ننشر'],
+['إغلاق الصفقة','ممتاز! لنبدأ أرسل لنا: الشعار، 3 صور، وأهم عرض عندك. أي باقة تناسبك: الانطلاقة أم النمو؟'],
+['وافقت، كيف نبدأ؟','يسعدنا انضمامك! نحتاج منك:\n1) الشعار إن وجد\n2) صور المنتجات أو المكان\n3) أهم 3 خدمات نركز عليها\nوخلال 24 ساعة من استلامها نجهز أول دفعة بإذن الله.'],
+['هل ميزانية الإعلانات داخل الباقة؟','الباقة تشمل ما هو مذكور فيها من عمل. أما ميزانية الإعلانات الممولة فتدفعها مباشرة للمنصة حسب ما يناسبك.']];
+$('rp').innerHTML=R.map(([t,x],i)=>`<div class="card" style="margin-bottom:12px"><h3>${t}</h3><pre>${x}</pre><button onclick="copy(R[${i}][1])">انسخ الرد</button></div>`).join('');
+
+const K=[['name','اسم الوكالة'],['wa','رقم واتساب الوكالة (مع مفتاح الدولة)'],['url','رابط الموقع'],['pin','الرمز السري']];
+function settings(){$('set').innerHTML=K.map(([k,l])=>`<label>${l}<input id="s_${k}" value="${esc(C[k])}"></label>`).join('')+
+`<label>العملة (تغيّر الرمز ولا تحوّل الأسعار)<select id="s_cur">${['ر.س','ر.ي','د.إ','$'].map(c=>`<option ${c==C.cur?'selected':''}>${c}</option>`).join('')}</select></label>`+
+C.p.map(([n,v],i)=>`<label>اسم الباقة ${i+1}<input id="pn${i}" value="${esc(n)}"></label><label>سعرها<input id="pv${i}" type="number" min="0" value="${+v}"></label>`).join('')}
+function save(){K.forEach(([k])=>C[k]=$('s_'+k).value.trim());C.wa=digits(C.wa);C.pin=C.pin||'2026';C.cur=$('s_cur').value;
+C.p=C.p.map((x,i)=>[$('pn'+i).value.trim()||x[0],+$('pv'+i).value||x[1]]);
+try{localStorage.setItem('nukhba',JSON.stringify(C));toast('تم الحفظ')}catch(e){toast('المتصفح منع الحفظ')}render();settings()}
+function reset(){try{localStorage.removeItem('nukhba')}catch(e){}C=JSON.parse(JSON.stringify(DEFAULTS));render();settings();toast('تمت الاستعادة')}
+const Q=[[8,4],[12,8],[20,15]];
+let job=null,parts=[];
+function keep(){try{localStorage.setItem('nukhba_job',JSON.stringify(job))}catch(e){toast('تعذر حفظ المهمة')}}
+function machine(){const n=$('mn').value.trim(),p=$('mp').value.trim();if(!n||!p)return toast('أدخل اسم الزبون والمنتجات');
+job={n,p,k:+$('mk').value,d:$('md').value,h:$('mh').checked,done:[]};keep();show()}
+function show(){const {n,p,k,d}=job,[ds,rs]=Q[k],pk=C.p[k][0],L=D[d],it=p.split(/[،,]/).map(x=>x.trim()).filter(Boolean),first=it[0]||p;
+const share=(t,i)=>Math.floor(t/4)+(i<t%4?1:0);
+const weeks=['التعريف بالمشروع','بناء الثقة والأسئلة الشائعة','عرض مباشر للشراء أو الحجز','تذكير بالعرض'].map((w,i)=>`الأسبوع ${i+1}: ${w}، التركيز على ${it[i%it.length]||p} [تصاميم: ${share(ds,i)}، Reels: ${share(rs,i)}]`).join('\n');
+parts=[['رسالة استلام البيانات',`أهلًا بكم في ${C.name}\nسعداء بانضمام ${n} إلى ${pk}.\n\nلنبدأ نرجو إرسال:\n1) الشعار وألوان الهوية\n2) صورًا أو مقاطع لـ: ${p}\n3) روابط حسابات التواصل\n4) العروض الحالية\n\nنجهز الدفعة الأولى خلال 24 ساعة من استلامها. ولا ترسلوا كلمات المرور، يكفي منحنا صلاحية على الحساب الإعلاني.`],
+['خطة المحتوى الشهرية',weeks],
+['✍️ كاتب المحتوى: سكريبت Reels الأول (25 ثانية)',`[0-5 ث] ${L[0]} ${first}؟\n[5-18 ث] ${L[1]} ${n} تلقى ${first}. ${L[2]}\n[18-25 ث] ${L[3]}`],
+['أمر الصورة (Midjourney / Flux)',`Commercial advertising background for this product or service: ${first}, emerald and warm gold studio lighting, clean negative space for Arabic text, 8K detail, no text --ar 4:5`],
+['أمر التحريك (Kling AI)','Slow cinematic macro push-in, soft light sweep, subtle particles, product shape unchanged, no added text, 5 seconds']];
+const shots=[['0-3','extreme close-up, 100mm','soft side light','fast push-in'],['3-5','close-up, 85mm','warm rim light','gentle tilt up'],['5-11','top view, 50mm','soft daylight','slider right to left'],['11-18','medium shot, 35mm','balanced key light','slow 20-degree orbit'],['18-25','wide shot, 24mm','bright warm light','slow pull-back']];
+const director=['🎬 مخرج الاستوديو: أوامر كل مشهد (Midjourney / Kling / Runway)',shots.map(([t,a,l,m],i)=>`SCENE ${i+1} (${t}s) | ${a} | ${l} | ${m}\nImage: commercial photo about ${first}, ${a}, ${l}, clean composition, no text, no logos --ar 9:16\nVideo: ${m}, keep the subject unchanged, no morphing`).join('\n\n')];
+const color=job.h?'خلفية #F7FBFB، أساسي #0F6B73، نص #14272B':'خلفية #FFF8EE، أساسي #7C3A12، نص #1F1A17';
+const kinds=['تعريف','خدمة','نصيحة','سؤال شائع'];
+const posts=Array.from({length:ds},(_,i)=>{const x=it[i%it.length]||p,k4=i%4;return `بوست ${i+1} (${kinds[k4]})\nالعنوان: ${[n,x,'نصيحة عن '+x,'سؤال عن '+x+'؟'][k4]}\nالنص الفرعي: ${[first+' وأكثر','تعرّف على تفاصيل الخدمة','[اكتب نصيحة معتمدة من الزبون]','[اكتب الإجابة المعتمدة]'][k4]}\nالألوان المقترحة: ${color}\nالشعار: ${['أعلى اليمين','أعلى الوسط','أسفل اليمين','أسفل الوسط'][k4]}`}).join('\n\n');
+parts.splice(3,2,director);
+parts.push(
+['🎨 المصمم: مخططات Canva لكل البوستات (1080×1350)',posts+(job.h?'\n\nكل تصميم: ترخيص إعلاني [رقم]':'')],
+['🎧 مهندس الصوت: نص ElevenLabs',`${L[0]} ${first}؟ ...\n\n${L[1]} ${n} تلقى ${first}. ...\n\n${L[2]} ...\n\n${L[3]}`],
+['🎧 المونتاج: خطة CapCut',shots.map(([t],i)=>`${t} ث | نص الشاشة: ${[first+'؟','لا تفوّتها',n,'تفاصيل '+first,'تواصل معنا [الرقم]'][i]} | مؤثر: ${['Pop','Click','Whoosh','Click','Chime'][i]}`).join('\n')+`\nالموسيقى: ${job.h?'هادئة 90 BPM':'حيوية 110 BPM'}، مرخصة تجاريًا ومنخفضة تحت الصوت\nالتصدير: 1080×1920`],
+['✅ المراجع: قائمة الفحص قبل التسليم',`□ الإملاء والأرقام والشعار\n□ لا أسعار أو نتائج غير مؤكدة\n□ استبدال كل [ ] ببيانات حقيقية\n□ موافقة الزبون${job.h?'\n□ ترخيص المادة الإعلانية من وزارة الصحة ورقمه ظاهر\n□ لا صور أو تجارب مرضى\n□ لا وعود علاجية ولا «الأفضل» أو «مضمون»\n□ اعتماد الطبيب للمعلومات':''}`]);
+parts.push(['🤖 أمر جاهز لكتابة النسخة الكاملة في Claude',`أنت فريق نُخبة ميديا. الزبون: ${n}. الخدمات: ${p}. الباقة: ${pk} (${ds} تصميم و${rs} Reels). اللهجة: ${{k:'خليجية',y:'يمنية',f:'فصحى'}[d]}.\nنفّذ بالترتيب: كاتب المحتوى (سكريبت أول Reels ونصوص ${ds} بوست)، ثم مخرج الاستوديو (Prompts إنجليزية مع الزاوية والإضاءة وحركة الكاميرا لكل ثانية)، ثم المصمم (مخطط Canva لكل بوست)، ثم مهندس الصوت (نص مشكول بوقفات لـ ElevenLabs وخطة CapCut)، ثم المراجع.${job.h?' النشاط صحي: التزم باشتراطات الإعلان الصحي ولا تعد بنتائج.':''} لا تخترع معلومات.`]);
+const tasks=['إرسال رسالة استلام البيانات وتأكيد الدفعة المقدمة','إنشاء مجلد مشترك للعميل','تجهيز الدفعة الأولى وإرسالها للاعتماد',k?'تجهيز الحساب الإعلاني والبيكسل وإطلاق أول حملة':'جدولة منشورات الأسبوع الأول ونشرها',k==2?'تصميم صفحة الهبوط ورفعها':'إرسال تقرير المتابعة للعميل'];
+$('mo').innerHTML=parts.map(([t,x],i)=>`<h3>${t}</h3><pre class="${/^[A-Z]/.test(x)?'ltr':''}">${esc(x)}</pre><button onclick="copy(parts[${i}][1])">انسخ</button>`).join('')+'<h3>قائمة التنفيذ</h3>'+tasks.map((t,i)=>`<label class="row"><span>${t}</span><input type="checkbox" style="width:22px" ${job.done[i]?'checked':''} onchange="job.done[${i}]=this.checked;keep()"></label>`).join('')}
+render();
+try{job=JSON.parse(localStorage.getItem('nukhba_job'));if(job){$('mn').value=job.n;$('mp').value=job.p;$('mk').value=job.k;$('md').value=job.d;$('mh').checked=!!job.h;show()}}catch(e){}
+</script>
+</body>
+</html>
